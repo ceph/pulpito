@@ -93,6 +93,14 @@
                   {{ job.log_href }}
                 </a>
               </p>
+              {% if job.log_dir %}
+                <p>
+                    Log directory:
+                    <a href="{{ job.log_dir }}" target="_blank">
+                        {{ job.log_dir }}
+                    </a>
+                </p>
+              {% endif %}
               {% if job.sentry_event %}
                 <p>
                     Sentry event:
