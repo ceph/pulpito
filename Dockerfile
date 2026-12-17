@@ -1,6 +1,7 @@
-FROM python:3.7-alpine
+FROM python:3.12-alpine
 EXPOSE 8081
-RUN apk add \
+# Pick up security updates newer than the base image (e.g. ca-certificates)
+RUN apk upgrade --no-cache && apk add --no-cache \
         curl \
         gcc \
         musl-dev \
