@@ -122,55 +122,8 @@
                 <p class="code-text">{{ job.failure_reason|e }}</p>
               {% endif %}
             </div>
-            <div class="panel-group" id="detail-panel">
-                <div class="panel panel-default">
-                    <div class="panel-heading">
-                        <h4 class="panel-title">
-                            <a data-toggle="collapse" data-parent="detail-panel" href="#collapseOne">All Details...</a>
-                        </h4>
-                    </div>
-                    <div id="collapseOne" class="panel-collapse collapse">
-                        <div class="panel-body">
-                            <ul style="list-style-type:circle;">
-                            {% for (key, value) in job.items() recursive %}
-                            {% set outer_loop = loop %}
-                                {% if value is mapping %}
-                                    <li><b>{{ key }}:</b>
-                                        <ul style="list-style-type:none;">
-                                           {{ loop(value.items()) }}
-                                        </ul>
-                                    </li>
-                                {%- elif value is string and value|length > 0 -%}
-                                    <li><b>{{ key }}:</b> {{ value }}</li>
-                                {% elif value is sequence and value|length > 0 %}
-                                    <li><b>{{ key }}:</b> <ul style="list-style:disc;">
-                                    {% for item in value %}
-                                        {% if item is mapping %}
-                                        <li>
-                                            <ul style="list-style-type:none;">
-                                                {{ outer_loop(item.items()) }}
-                                            </ul>
-                                        </li>
-                                        {% elif item|string|length > 0 %}
-                                        <li>
-                                            {{ item }}
-                                        </li>
-                                        {% endif %}
-                                    {% endfor %}
-                                    </ul></li>
-                                {%- elif value|string == "None" -%}
-                                    <li><b>{{ key }}</b></li>
-                                {%- elif value|string|length == 0 -%}
-                                    <li><b>{{ key }}:</b> (Empty)</li>
-                                {%- else -%}
-                                    <li><b>{{ key }}:</b> {{ value }}</li>
-                                {% endif %}
-                            {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <h4>All Details:</h4>
+            <pre class="job-yaml">{{ details|yaml }}</pre>
           </div>
       </div>
 {% endblock %}
