@@ -26,6 +26,23 @@ def prettify_run(run):
     set_run_status_class(run)
     set_run_time_info(run)
     set_run_wait_time(run)
+    set_run_log_dir(run)
+
+
+def parent_url(url):
+    """The URL of the directory that holds url, with a trailing slash."""
+    return url.rstrip('/').rsplit('/', 1)[0] + '/'
+
+
+def set_run_log_dir(run):
+    # paddles has no archive URL for a run; take it from a job's log.
+    for job in run.get('jobs') or []:
+        if job.get('log_href'):
+            run['log_dir'] = parent_url(parent_url(job['log_href']))
+            # scrape.log is written when the run finishes
+            if run.get('status', '').startswith('finished'):
+                run['scrape_log'] = run['log_dir'] + 'scrape.log'
+            break
 
 
 def set_run_wait_time(run):
@@ -80,6 +97,8 @@ def prettify_job(job):
     set_job_status_class(job)
     set_job_time_info(job)
     remove_none_strings(job)
+    if job.get('log_href'):
+        job['log_dir'] = parent_url(job['log_href'])
     return job
 
 

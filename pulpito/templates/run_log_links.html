@@ -1,0 +1,10 @@
+{% if run.log_dir %}
+  <h2>
+    <a href="{{ run.log_dir }}" target="_blank">See the results directory?</a>
+  </h2>
+{% endif %}
+{% if run.scrape_log %}
+  <h2>
+    <a href="{{ run.scrape_log }}" target="_blank">See scrape.log?</a>
+  </h2>
+{% endif %}
