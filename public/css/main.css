@@ -53,6 +53,16 @@ table.link-bare td a:hover {
     white-space: pre-line;
 }
 
+.job-yaml {
+    font-family: 'UbuntuMono';
+    white-space: pre-wrap;
+}
+
+.job-yaml .yaml-key {
+    color: #3399f3;
+    font-weight: bold;
+}
+
 /* Progress meter */
 
 .progress-meter .background {

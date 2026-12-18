@@ -1,3 +1,4 @@
+import copy
 from pecan import expose
 from pecan import conf
 import requests
@@ -23,8 +24,10 @@ class JobController(object):
             error('/errors/not_found/')
         else:
             self.job = resp.json()
+            # what paddles returned, before it is reformatted for display
+            self.details = copy.deepcopy(self.job)
             prettify_job(self.job)
 
     @expose('job.html')
     def index(self):
-        return dict(job=self.job)
+        return dict(job=self.job, details=self.details)
